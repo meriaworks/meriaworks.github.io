@@ -2,7 +2,7 @@
 :root{--tinta:#073b38;--biru:#2f9bff;--kuning:#ffc52e;--merah:#ff5a45;--krem:#fff3dd;--tepi:max(clamp(18px,4vw,72px),calc(50vw - 980px))}
 *{box-sizing:border-box;margin:0}
 html{background:var(--krem);-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{font:500 clamp(17px,1.25vw,21px)/1.45 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tinta);position:relative;overflow-x:clip}
+body{font:500 clamp(17px,1.25vw,21px)/1.45 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tinta);position:relative;overflow:hidden;overflow:clip}
 #air{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:block;will-change:transform}
 main,header{position:relative;z-index:1}
 button,input,a{font:inherit;color:inherit}
@@ -146,7 +146,7 @@ body #buka{display:flex;padding:0;gap:0}
 /* akhir */
 #akhir{grid-template:auto 1fr auto auto/1fr;justify-items:center;text-align:center;min-height:max(104svh,860px);padding-bottom:28px}#akhir h2{max-width:14ch}.tanah{width:100%;min-height:360px}
 .ajak{color:var(--tinta);z-index:1}.ajak p{margin-top:4px;font-weight:600}.ajak p a{font-weight:800}.besar{font-size:clamp(20px,2vw,28px);padding:22px 38px;border-radius:22px;background:#ffc52e;color:var(--tinta);box-shadow:0 7px 0 #a96c00;margin:0 8px 16px}.besar.dukung{background:var(--krem);box-shadow:0 7px 0 #cdb98f}
-footer{display:flex;justify-content:space-between;gap:20px;width:100%;color:#fff;font-weight:600;font-size:16px;margin-top:40px}footer nav{display:flex;gap:24px}
+footer{display:flex;justify-content:space-between;gap:20px;width:100%;color:var(--tinta);font-weight:600;font-size:16px;margin-top:40px}footer nav{display:flex;gap:24px}
 @media(max-width:759px),(max-width:1000px) and (orientation:portrait){
  .atas{gap:7px;padding-left:12px;padding-right:12px}.atas .dukung{width:44px;height:44px;padding:0;background:var(--krem)}.atas .dukung span,.atas .tombol i{display:none}.atas .dukung svg{width:22px;height:22px}.versi button{padding:13px 16px;font-size:16px}
  .ruang{padding:84px 18px 142px;gap:22px}h2{font-size:clamp(36px,10.6vw,54px)}
