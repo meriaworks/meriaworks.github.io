@@ -11,15 +11,16 @@
 <meta property="og:type" content="website" /><meta property="og:url" content="https://meriaworks.github.io/pantur/" />
 <meta property="og:title" content="Gajimu habis ke mana?" /><meta property="og:description" content="PANTUR mencatat uangmu, mengingatkan tagihan, dan membantumu menghitung hal besar." />
 <meta property="og:image" content="https://meriaworks.github.io/pantur/og.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
-<link rel="preload" href="font/pjs.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="air.wasm" as="fetch" crossorigin />
-<link rel="stylesheet" href="gaya.css" />
+<link rel="preload" href="font/pjs.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="air.wasm?v=2" as="fetch" crossorigin />
+<link rel="stylesheet" href="gaya.css?v=2" />
 </head>
 <body>
 <canvas id="air" aria-hidden="true"></canvas>
 <header class="atas">
   <a class="logo" href="#buka" aria-label="PANTUR, ke awal halaman"><svg viewBox="0 0 122 120" aria-hidden="true"><path fill="#074F47" d="M57 113C29 110 10 90 10 57C37 59 57 78 57 113Z"/><path fill="#008676" d="M64 113C64 80 82 54 111 46C111 82 91 106 64 113Z"/><path fill="#32AD7E" d="M57 76C44 45 62 9 110 7C107 31 94 38 80 47C70 54 63 62 57 76Z"/><circle cx="27" cy="32" r="15" fill="#D39331"/></svg><b>PANTUR</b></a>
   <button class="suara" type="button" aria-pressed="false" aria-label="Nyalakan musik"><i></i><i></i><i></i><i></i></button>
-  <a class="tombol kecil" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">Coba PANTUR</a>
+  <a class="tombol kecil dukung" href="https://meria.myr.id/donate/dukung-meria-works-membuat-produk-digital-lokal-yang-terjangkau" target="_blank" rel="noopener" aria-label="Dukung PANTUR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.700C5.200 16.100 2.500 12.600 2.500 8.700 2.500 5.700 4.800 3.500 7.500 3.500c1.800 0 3.500 1 4.500 2.600 1-1.600 2.700-2.600 4.500-2.600 2.700 0 5 2.200 5 5.200 0 3.900-2.700 7.400-9.500 12Z"/></svg><span>Dukung</span></a>
+  <a class="tombol kecil" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener" aria-label="Coba PANTUR">Coba<i>PANTUR</i></a>
 </header>
 <main>
 <section class="ruang" id="buka">
@@ -69,7 +70,7 @@
 <section class="ruang" id="kpr">
   <h2 class="padat">KPR-nya sanggup atau tidak?</h2>
   <div class="rumah"><p class="pk"><b data-pokok></b><span>pinjaman</span></p><p class="bg"><b data-bunga></b><span>bunga</span></p></div>
-  <div class="setel"><p class="jadi"><b data-cicil></b> <span>sebulan</span></p><label for="harga">Harga rumah <span data-harga></span></label><input id="harga" type="range" min="200" max="1000" step="25" value="700" /><label for="tenor">Lama cicilan <span data-tenor></span></label><input id="tenor" type="range" min="5" max="30" step="1" value="20" /><p class="kecil">Uang muka 20%, bunga tetap 9% setahun.</p></div>
+  <div class="setel"><p class="jadi"><b data-cicil></b> <span>sebulan</span></p><label for="harga">Harga rumah <span data-harga></span></label><input id="harga" type="range" min="200" max="1000" step="25" value="850" /><label for="tenor">Lama cicilan <span data-tenor></span></label><input id="tenor" type="range" min="5" max="30" step="1" value="20" /><p class="kecil">Uang muka 20%, bunga tetap 9% setahun.</p></div>
 </section>
 <section class="ruang" id="mobil">
   <h2 class="padat">Mobil bensin atau listrik?</h2>
@@ -132,16 +133,17 @@
   <div class="kedap" data-seret aria-label="Ponsel berisi air, geser untuk mengocok" role="img"></div>
 </section>
 <section class="ruang" id="tonton">
-  <h2 class="padat">Lihat PANTUR dalam satu menit.</h2>
+  <h2 class="padat">Lihat PANTUR dipakai.</h2>
+  <div class="versi"><button type="button" aria-pressed="true" data-v="media/demo.mp4">Video 1 menit</button><button type="button" aria-pressed="false" data-v="media/demo5.mp4">Video 5 menit</button></div>
   <div class="tv"><video playsinline preload="none" poster="media/demo.webp" src="media/demo.mp4"></video><button type="button" class="putar" aria-label="Putar video demo"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.700L8.500 3.600A1 1 0 0 0 7 4.500Z"/></svg></button></div>
 </section>
 <section class="ruang" id="akhir">
   <h2 class="padat">Sekarang ketahuan gajimu ke mana.</h2>
   <div class="tanah"></div>
-  <div class="ajak"><a class="tombol besar" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">Coba di Google Play</a><p>Gratis dan masih diuji terbatas. Belum terdaftar? <a href="mailto:meriaworks.id@gmail.com?subject=Ingin%20jadi%20penguji%20PANTUR">Minta undangan lewat email</a>.</p></div>
+  <div class="ajak"><a class="tombol besar" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">Coba di Google Play</a><a class="tombol besar dukung" href="https://meria.myr.id/donate/dukung-meria-works-membuat-produk-digital-lokal-yang-terjangkau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.700C5.200 16.100 2.500 12.600 2.500 8.700 2.500 5.700 4.800 3.500 7.500 3.500c1.800 0 3.500 1 4.500 2.600 1-1.600 2.700-2.600 4.500-2.600 2.700 0 5 2.200 5 5.200 0 3.900-2.700 7.400-9.500 12Z"/></svg>Dukung PANTUR</a><p>Gratis dan masih diuji terbatas. Belum terdaftar? <a href="mailto:meriaworks.id@gmail.com?subject=Ingin%20jadi%20penguji%20PANTUR">Minta undangan lewat email</a>.</p></div>
   <footer><span>© 2026 Meria</span><nav aria-label="Tautan kaki"><a href="https://pantur-relay.pantur.workers.dev/privacy">Kebijakan privasi</a><a href="../">Meriaworks</a></nav></footer>
 </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
