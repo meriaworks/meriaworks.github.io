@@ -1,444 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>PANTUR, pencatat keuangan</title>
-<meta name="description" content="PANTUR menghitung uang yang aman dipakai sampai gajian, setelah kos, cicilan, dan tabungan disisihkan. Jalan tanpa internet, tanpa akun." />
-<meta name="theme-color" content="#0F3D2E" />
-<meta property="og:title" content="PANTUR: saldo besar belum tentu uang aman." />
-<meta property="og:description" content="Pencatat keuangan yang menghitung uang aman dipakai sampai gajian." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://meriaworks.github.io/pantur/media/og.jpg" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F3D2E'/%3E%3Cg transform='translate(2.4 2.2) scale(.8)'%3E%3Cpath fill='%23F5F7F2' d='M11.2,12.5h1.6v10h-1.6z'/%3E%3Cpath fill='%23B8EA63' d='M12,14C12,9.6 8.9,6.6 3.6,6.6C3.6,11.2 6.8,14 12,14z'/%3E%3Cpath fill='%238FE3C0' d='M12,12.2C12,6.9 15.5,2.6 21,2.6C21,8.3 17.4,12.2 12,12.2z'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-<style>
-/* PANTUR landing, 9 Nov 2026. Satu huruf (Plus Jakarta Sans), warna dari logo tunas, tiap bagian disusun untuk isinya sendiri. */
-:root {
-  --paper: #F3F0E8; --paper-2: #E8E3D6; --card: #FFFFFF;
-  --ink: #13251F; --ink-2: #44574E;
-  --forest: #0F3D2E; --forest-2: #0A2A20;
-  --lime: #B8EA63; --mint: #8FE3C0; --sea: #2E8B72; --stem: #F5F7F2;
-  --line: rgba(19, 37, 31, .14);
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
-body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.55; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-img, video { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-::selection { background: var(--lime); color: var(--forest); }
-:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
-h1, h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
-h2 { font-size: clamp(32px, 4.4vw, 56px); }
-p { text-wrap: pretty; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 0; font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; transition: background .2s, transform .15s; }
-.btn:active { transform: scale(.97); }
-.btn svg { width: 20px; height: 20px; flex: none; }
-.btn-dark { background: var(--forest); color: var(--stem); }
-.btn-dark:hover { background: #17573F; }
-.btn-lime { background: var(--lime); color: var(--forest); }
-.btn-lime:hover { background: #C9F27F; }
-.link { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--sea); cursor: pointer; background: none; border: 0; }
-.link:hover { color: var(--sea); }
-
-/* ── atas ── */
-.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .3em; font-size: 15px; text-decoration: none; }
-.brand svg { width: 32px; height: 32px; border-radius: 9px; }
-.top .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
-
-/* ── hero ── */
-.hero { text-align: center; padding: clamp(36px, 7vw, 80px) 0 0; overflow: clip; }
-.hero h1 { font-size: clamp(42px, 6.8vw, 92px); max-width: 17ch; margin-inline: auto; }
-.hero p { max-width: 34ch; margin: 22px auto 0; font-size: clamp(18px, 1.7vw, 21px); color: var(--ink-2); }
-.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 30px; }
-.hero-art { position: relative; width: min(760px, 100%); margin: clamp(40px, 6vw, 64px) auto 0; aspect-ratio: 760 / 560; }
-.hero-art .phone { position: absolute; right: 12%; top: 0; width: 38%; }
-.hero-art .island { position: absolute; left: 0; bottom: 4%; width: 62%; filter: drop-shadow(0 30px 30px rgba(15, 61, 46, .22)); }
-.phone { border-radius: 40px; padding: 9px; background: #101b17; box-shadow: 0 40px 80px -40px rgba(10, 42, 32, .7); }
-.phone img { border-radius: 32px; width: 100%; }
-/* ponsel terpotong di bawah oleh bagian berikutnya, seperti muncul dari sakunya */
-.hero-art { margin-bottom: 0; }
-.hero-art .island { bottom: 0; }
-
-/* ── uang aman ── */
-.aman { position: relative; z-index: 1; background: var(--forest); color: var(--stem); padding: clamp(80px, 11vw, 140px) 0; }
-.aman h2 { max-width: 20ch; margin-inline: auto; text-align: center; }
-.receipt { width: min(560px, 100%); margin: 48px auto 0; font-size: clamp(17px, 1.6vw, 20px); font-variant-numeric: tabular-nums; }
-.receipt div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(245, 247, 242, .14); }
-.receipt span { color: #C3D3CB; }
-.receipt .cut b { color: #FFB4A8; font-weight: 700; }
-.receipt .sum { border: 0; padding-top: 22px; align-items: baseline; flex-wrap: wrap; }
-.receipt .sum span { color: var(--stem); font-weight: 700; }
-.receipt .sum b { color: var(--lime); font-size: clamp(40px, 6vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-
-/* ── isi aplikasi ── */
-.inside { padding: clamp(80px, 11vw, 140px) 0; }
-.inside-grid { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; grid-template-areas: "clip head" "clip list"; column-gap: clamp(32px, 7vw, 96px); }
-.inside-grid h2 { grid-area: head; align-self: end; }
-.inside-grid .clip { grid-area: clip; }
-.inside-grid .list { grid-area: list; }
-.clip { position: relative; border-radius: 32px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--paper-2); }
-.clip video { width: 100%; height: 100%; object-fit: cover; }
-.inside h2 { margin-bottom: 24px; }
-.features { list-style: none; counter-reset: none; }
-.features button { display: block; width: 100%; text-align: left; padding: 12px 0; border: 0; background: none; cursor: pointer; font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: rgba(19, 37, 31, .3); transition: color .2s; }
-.features button:hover { color: rgba(19, 37, 31, .6); }
-.features button[aria-pressed="true"] { color: var(--ink); }
-.features button small { display: block; max-height: 0; overflow: hidden; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); transition: max-height .3s, margin .3s; }
-.features button[aria-pressed="true"] small { max-height: 3em; margin-top: 6px; }
-@media (max-width: 760px) {
-  .inside-grid { grid-template-columns: 1fr; grid-template-areas: "head" "clip" "list"; }
-  .clip { width: min(300px, 80%); margin: 0 auto 20px; }
-  .inside h2 { text-align: center; }
-  .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .features button { width: auto; padding: 8px 14px; border-radius: 12px; font-size: 16px; letter-spacing: -0.01em; background: var(--card); border: 1px solid var(--line); color: var(--ink-2); }
-  .features button[aria-pressed="true"] { background: var(--forest); color: var(--stem); border-color: var(--forest); }
-  .features button small { display: none; }
-  .inside .now { display: block; }
-}
-.inside .now { display: none; text-align: center; margin: 18px auto 0; color: var(--ink-2); font-size: 16px; min-height: 1.5em; }
-
-/* ── video demo ── */
-.demo { padding: 0 0 clamp(80px, 11vw, 140px); }
-.demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-.demo-head span { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
-.player { position: relative; border-radius: 24px; overflow: hidden; background: #0A2A20; aspect-ratio: 16 / 9; }
-.player video { width: 100%; height: 100%; object-fit: cover; }
-.player .play { position: absolute; inset: 0; display: grid; place-items: end start; padding: clamp(16px, 4vw, 40px); border: 0; background: rgba(10, 42, 32, .18); cursor: pointer; }
-.player .play i { display: grid; place-items: center; width: clamp(68px, 9vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--lime); transition: transform .2s; }
-.player .play:hover i { transform: scale(1.06); }
-.player .play svg { width: 40%; margin-left: 8%; fill: var(--forest); }
-.player.on .play { display: none; }
-
-/* ── Tetes ── */
-.tetes { background: #DCEBF3; padding: clamp(80px, 11vw, 140px) 0; text-align: center; overflow: clip; }
-.tetes p { max-width: 30ch; margin: 16px auto 0; color: var(--ink-2); }
-.yard { position: relative; width: min(520px, 100%); height: 340px; margin: 30px auto 0; }
-.yard::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 18px; height: 46px; border-radius: 50%; background: #B9D9A0; z-index: 0; }
-.drop { position: absolute; left: 22%; bottom: 34px; width: 190px; aspect-ratio: 372 / 413; z-index: 2; cursor: pointer; border: 0; background: none; padding: 0; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
-.drop img { position: absolute; }
-.drop .body { inset: 0; width: 100%; height: 100%; }
-.drop .face { left: 13.44%; top: 43.34%; width: 73.12%; height: 30.02%; }
-.drop.hop { animation: hop .55s cubic-bezier(.3, 1.5, .5, 1); }
-@keyframes breathe { 50% { transform: scale(1.025, .975); } }
-@keyframes hop { 0% { transform: scale(1.1, .88); } 40% { transform: translateY(-46px) scale(.94, 1.08); } 75% { transform: scale(1.06, .94); } 100% { transform: none; } }
-.say { position: absolute; left: 50%; top: 0; z-index: 3; transform: translate(-60%, 0); padding: 10px 16px; border-radius: 16px; background: var(--card); font-weight: 700; font-size: 17px; white-space: nowrap; box-shadow: 0 12px 30px -16px rgba(15, 61, 46, .5); opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
-.say.show { opacity: 1; transform: translate(-60%, -6px); }
-.say::after { content: ""; position: absolute; left: 34%; bottom: -7px; width: 14px; height: 14px; background: var(--card); transform: rotate(45deg); border-radius: 2px; }
-.sprout { position: absolute; right: 18%; bottom: 40px; width: 110px; height: 150px; z-index: 1; }
-.sprout svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; transform-origin: 50% 100%; transform: scale(var(--g, .35)); transition: transform .7s cubic-bezier(.3, 1.6, .5, 1); overflow: visible; }
-.rain { position: absolute; right: calc(18% + 44px); top: 30px; width: 22px; height: 28px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #5AA8F0; opacity: 0; z-index: 2; }
-.rain.fall { animation: fall .7s ease-in forwards; }
-@keyframes fall { 0% { opacity: 1; transform: translateY(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(170px) scale(1.2, .6); } }
-.tetes .btn { margin-top: 18px; }
-@media (max-width: 520px) { .drop { width: 150px; left: 14%; } .sprout { right: 10%; } .rain { right: calc(10% + 44px); } .yard { height: 300px; } }
-
-/* ── widget ── */
-.widgets { padding: clamp(80px, 11vw, 140px) 0; }
-.widgets-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.widgets p { margin-top: 16px; color: var(--ink-2); max-width: 30ch; }
-.home { padding: clamp(18px, 3vw, 32px); border-radius: 36px; background: linear-gradient(170deg, #8FC3E8, #C9E5D3 60%, #EFE9D8); display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start; }
-.home img { width: 100%; border-radius: 22px; box-shadow: 0 18px 40px -26px rgba(15, 61, 46, .6); }
-.home .wide { grid-column: 1 / -1; }
-.home .col { display: grid; gap: 14px; }
-@media (max-width: 860px) { .widgets-grid { grid-template-columns: 1fr; } }
-
-/* ── akhir ── */
-.end { background: var(--forest); color: var(--stem); text-align: center; padding: clamp(80px, 11vw, 140px) 0 0; overflow: clip; }
-.end h2 { max-width: 14ch; margin-inline: auto; }
-.end p { max-width: 36ch; margin: 18px auto 0; color: #C3D3CB; }
-.end .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 30px; }
-.end .link { color: var(--stem); text-decoration-color: var(--lime); }
-.end .island { width: min(460px, 86%); margin: 56px auto -8%; }
-footer { background: var(--forest-2); color: #A8BDB3; font-size: 15px; padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-footer a { color: var(--stem); font-weight: 700; text-decoration: none; }
-footer nav { display: flex; gap: 20px; }
-
-/* ── musik ── */
-.music { position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 30px -14px rgba(15, 61, 46, .55); max-width: calc(100% - 32px); }
-.music button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 8px; border: 0; background: none; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.music button:hover { background: rgba(15, 61, 46, .07); }
-.music .ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--forest); color: var(--lime); }
-.music .ico svg { width: 14px; height: 14px; fill: currentColor; }
-.music .title { overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
-.music .next { padding: 0 10px; color: var(--ink-2); }
-.music .next svg { width: 16px; height: 16px; fill: currentColor; }
-.music:not(.on) .next { display: none; }
-.bars { display: none; gap: 2px; align-items: end; height: 12px; }
-.music.on .bars { display: inline-flex; }
-.music.on .play-ico { display: none; }
-.bars i { width: 3px; background: var(--lime); border-radius: 2px; animation: eq 1s ease-in-out infinite; }
-.bars i:nth-child(2) { animation-delay: -.4s; } .bars i:nth-child(3) { animation-delay: -.7s; }
-@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PANTUR — Gajimu habis ke mana?</title>
+<meta name="description" content="PANTUR mencatat uangmu, mengingatkan tagihan, dan membantumu menghitung hal besar: KPR, mobil, nikah, renovasi, usaha. Tanpa akun, tanpa iklan." />
+<meta name="theme-color" content="#ffc52e" />
+<link rel="icon" href="ikon.svg" type="image/svg+xml" />
+<link rel="canonical" href="https://meriaworks.github.io/pantur/" />
+<meta property="og:type" content="website" /><meta property="og:url" content="https://meriaworks.github.io/pantur/" />
+<meta property="og:title" content="Gajimu habis ke mana?" /><meta property="og:description" content="PANTUR mencatat uangmu, mengingatkan tagihan, dan membantumu menghitung hal besar." />
+<meta property="og:image" content="https://meriaworks.github.io/pantur/og.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="font/pjs.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="air.wasm" as="fetch" crossorigin />
+<link rel="stylesheet" href="gaya.css" />
 </head>
 <body>
-
-<header class="wrap top">
-  <a class="brand" href="#" aria-label="PANTUR">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0F3D2E"/><g transform="translate(2.4 2.2) scale(.8)"><path fill="#F5F7F2" d="M11.2,12.5h1.6v10h-1.6z"/><path fill="#B8EA63" d="M12,14C12,9.6 8.9,6.6 3.6,6.6C3.6,11.2 6.8,14 12,14z"/><path fill="#8FE3C0" d="M12,12.2C12,6.9 15.5,2.6 21,2.6C21,8.3 17.4,12.2 12,12.2z"/></g></svg>
-    PANTUR
-  </a>
-  <a class="btn btn-dark" href="#unduh">Unduh</a>
+<canvas id="air" aria-hidden="true"></canvas>
+<header class="atas">
+  <a class="logo" href="#buka" aria-label="PANTUR, ke awal halaman"><svg viewBox="0 0 122 120" aria-hidden="true"><path fill="#074F47" d="M57 113C29 110 10 90 10 57C37 59 57 78 57 113Z"/><path fill="#008676" d="M64 113C64 80 82 54 111 46C111 82 91 106 64 113Z"/><path fill="#32AD7E" d="M57 76C44 45 62 9 110 7C107 31 94 38 80 47C70 54 63 62 57 76Z"/><circle cx="27" cy="32" r="15" fill="#D39331"/></svg><b>PANTUR</b></a>
+  <button class="suara" type="button" aria-pressed="false" aria-label="Nyalakan musik"><i></i><i></i><i></i><i></i></button>
+  <a class="tombol kecil" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">Coba PANTUR</a>
 </header>
-
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>Saldo besar belum tentu uang aman.</h1>
-      <p>PANTUR menghitung uang yang aman dipakai sampai gajian, setelah kos, cicilan, dan tabungan disisihkan.</p>
-      <div class="actions">
-        <a class="btn btn-dark" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.8 12 3.6 21.7a1.5 1.5 0 0 1-.6-1.2V3.5c0-.5.2-.9.6-1.2Zm11.5 11 2.4 2.3-11 6.3 8.6-8.6Zm4.4-2.6c.8.5.8 1.7 0 2.2l-2.6 1.5-2.6-2.4 2.6-2.5 2.6 1.2Zm-15.4-8.4 11 6.3-2.4 2.3-8.6-8.6Z"/></svg>
-          Coba di Google Play
-        </a>
-        <a class="link" href="#demo">Lihat video demo</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="phone"><img src="media/screens/today.webp" alt="Beranda PANTUR dengan angka uang aman dipakai" width="540" height="1169" fetchpriority="high" /></div>
-      <img class="island" src="media/tetes-pulau.webp" alt="Tetes, maskot PANTUR, melambai di pulau kecil" width="900" height="808" />
-    </div>
-  </section>
-
-  <section class="aman">
-    <div class="wrap">
-      <h2>Gajian Rp6,5 juta.<br /> Yang boleh kamu pakai segini.</h2>
-      <div class="receipt" aria-label="Contoh perhitungan uang aman dipakai">
-        <div><span>Gaji masuk</span><b>Rp6.500.000</b></div>
-        <div class="cut"><span>Kos</span><b>−Rp1.500.000</b></div>
-        <div class="cut"><span>Cicilan motor</span><b>−Rp850.000</b></div>
-        <div class="cut"><span>Tabungan</span><b>−Rp1.000.000</b></div>
-        <div class="sum"><span>Aman dipakai sampai gajian</span><b>Rp3.150.000</b></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="inside">
-    <div class="wrap inside-grid">
-      <h2>Di dalam PANTUR</h2>
-      <div class="clip"><video id="clip" muted playsinline preload="none" poster="media/clips/catat.webp" aria-label="Rekaman layar PANTUR"></video></div>
-      <div class="list">
-        <ul class="features" id="features">
-          <li><button type="button" data-clip="catat" aria-pressed="true">Catat pengeluaran<small>Ketik, foto struk, atau baca mutasi bank.</small></button></li>
-          <li><button type="button" data-clip="uang-aman">Uang aman dipakai<small>Satu angka sampai gajian berikutnya.</small></button></li>
-          <li><button type="button" data-clip="tagihan">Tagihan<small>Diingatkan sebelum jatuh tempo.</small></button></li>
-          <li><button type="button" data-clip="tujuan">Tujuan<small>Liburan, dana darurat, DP rumah.</small></button></li>
-          <li><button type="button" data-clip="kpr">Hitung KPR<small>Dan kalkulator lain sebelum memutuskan.</small></button></li>
-          <li><button type="button" data-clip="buku-harga">Buku harga<small>Tahu di mana belanjaan lebih murah.</small></button></li>
-          <li><button type="button" data-clip="keluarga">Bareng pasangan<small>Catatan bersama, privasi masing-masing.</small></button></li>
-          <li><button type="button" data-clip="offline-privasi">Tanpa internet<small>Mode pesawat pun tetap jalan.</small></button></li>
-        </ul>
-        <p class="now" id="now" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="demo" id="demo">
-    <div class="wrap">
-      <div class="demo-head"><h2>Video demo</h2><span>3:52</span></div>
-      <div class="player" id="player">
-        <video id="film" playsinline preload="none" poster="media/film-promo.webp" aria-label="Video demo PANTUR">
-          <source src="media/film-promo.mp4" type="video/mp4" />
-        </video>
-        <button class="play" type="button" id="filmPlay" aria-label="Putar video demo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6a1 1 0 0 0 1.5.9l13-7.8a1 1 0 0 0 0-1.8l-13-7.8A1 1 0 0 0 6 4.2Z"/></svg></i></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="tetes" id="tetes">
-    <div class="wrap">
-      <h2>Ini Tetes.</h2>
-      <p>Tiap kamu mencatat, Tetes ikut senang dan tunasnya tumbuh. Coba sentuh dia.</p>
-      <div class="yard">
-        <div class="say" id="say" aria-live="polite"></div>
-        <button class="drop" id="drop" type="button" aria-label="Sentuh Tetes">
-          <img class="body" src="media/tetes/biru-body.webp" alt="" width="298" height="330" />
-          <img class="face" id="face" src="media/tetes/face-biasa.webp" alt="" width="218" height="99" />
-        </button>
-        <div class="rain" id="rain"></div>
-        <div class="sprout" aria-hidden="true">
-          <svg viewBox="0 0 24 32" id="sprout"><path fill="#C9B9A0" d="M11 31h2V14h-2z"/><path fill="#B8EA63" d="M12 16C12 11 8.5 7.6 2.6 7.6 2.6 12.8 6.2 16 12 16z"/><path fill="#8FE3C0" d="M12 14C12 8 16 3 22 3c0 6.5-4 11-10 11z"/></svg>
-        </div>
-      </div>
-      <button class="btn btn-dark" type="button" id="water">Catat satu pengeluaran</button>
-    </div>
-  </section>
-
-  <section class="widgets">
-    <div class="wrap widgets-grid">
-      <div>
-        <h2>Catat dari layar utama.</h2>
-        <p>Pasang widget PANTUR, lalu catat tanpa membuka aplikasinya.</p>
-      </div>
-      <div class="home">
-        <img class="wide" src="media/widgets/catat-cepat-3.webp" alt="Widget Catat cepat dengan tombol Foto, Unggah, dan Ketik" width="697" height="280" loading="lazy" />
-        <img src="media/widgets/cakrawala.webp" alt="Widget Cakrawala: pengeluaran bulan ini dan roda kategori" width="452" height="610" loading="lazy" />
-        <div class="col">
-          <img src="media/widgets/tetes.webp" alt="Widget Tetes dengan hari beruntun dan tombol Catat" width="440" height="180" loading="lazy" />
-          <img src="media/widgets/berdua.webp" alt="Widget Berdua untuk pasangan" width="440" height="180" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="end" id="unduh">
-    <div class="wrap">
-      <h2>Catatanmu tetap di ponselmu.</h2>
-      <p>Tanpa akun dan tanpa iklan. PANTUR gratis dan sedang diuji tertutup di Google Play.</p>
-      <div class="actions">
-        <a class="btn btn-lime" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.8 12 3.6 21.7a1.5 1.5 0 0 1-.6-1.2V3.5c0-.5.2-.9.6-1.2Zm11.5 11 2.4 2.3-11 6.3 8.6-8.6Zm4.4-2.6c.8.5.8 1.7 0 2.2l-2.6 1.5-2.6-2.4 2.6-2.5 2.6 1.2Zm-15.4-8.4 11 6.3-2.4 2.3-8.6-8.6Z"/></svg>
-          Coba di Google Play
-        </a>
-        <a class="link" href="mailto:meriaworks.id@gmail.com?subject=Ingin%20jadi%20penguji%20PANTUR">Minta undangan lewat email</a>
-      </div>
-      <img class="island" src="media/tetes-pulau.webp" alt="" width="900" height="808" loading="lazy" />
-    </div>
-  </section>
+<section class="ruang" id="buka">
+  <h1 class="padat"><span>Gajimu <i></i>habis</span> <span>ke mana?</span></h1>
+  <p class="sisa"><b data-sisa>Rp5.000.000</b><span data-hari>Baru gajian</span></p>
+  <div class="bak"></div>
+  <div class="bocor"><button type="button"><img width="215" height="260" src="seni/bocor-kopi.webp" alt="" /><span>Kopi</span><b>Rp0</b></button><button type="button"><img width="328" height="260" src="seni/bocor-ongkir.webp" alt="" /><span>Ongkir</span><b>Rp0</b></button><button type="button"><img width="212" height="260" src="seni/bocor-parkir.webp" alt="" /><span>Parkir</span><b>Rp0</b></button><button type="button"><img width="288" height="260" src="seni/bocor-langganan.webp" alt="" /><span>Langganan</span><b>Rp0</b></button><button type="button"><img width="308" height="260" src="seni/bocor-admin.webp" alt="" /><span>Biaya admin</span><b>Rp0</b></button></div>
+</section>
+<section class="ruang" id="kenal">
+  <h2 class="padat">PANTUR mencatat ke mana uangmu pergi.</h2>
+  <div class="hp "><img src="layar/today.webp" alt="Beranda PANTUR berisi total saldo, Tetes, dan ringkasan bulan ini" width="780" height="1688" loading="lazy" decoding="async" /></div>
+  <div class="kolam"><p class="kata">Hai, aku Tetes. Aku yang jaga catatanmu.</p></div>
+</section>
+<section class="ruang" id="catat">
+  <h2 class="padat">Ketik atau foto struknya, langsung tercatat.</h2>
+  <form class="mesin" autocomplete="off"><label class="sr" for="tulis">Tulis pengeluaranmu</label><input id="tulis" maxlength="60" placeholder="kopi 25rb" enterkeyhint="done" /><button type="button" class="alat kam" aria-label="Contoh catat dengan foto struk"><svg viewBox="0 0 24 24"><path d="M9.4 4a2 2 0 0 0-1.7 1L6.9 6.5H5A2.5 2.5 0 0 0 2.500 9v8.500A2.500 2.500 0 0 0 5 20h14a2.500 2.500 0 0 0 2.500-2.500V9A2.500 2.500 0 0 0 19 6.500h-1.900L16.300 5a2 2 0 0 0-1.700-1ZM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg></button><button class="tombol" type="submit">Catat</button></form>
+  <div class="tabung"><div><img width="164" height="170" src="seni/k-makan.webp" alt="" /><span>Makan</span><b>Rp0</b></div><div><img width="187" height="170" src="seni/k-transportasi.webp" alt="" /><span>Transportasi</span><b>Rp0</b></div><div><img width="145" height="170" src="seni/k-belanja.webp" alt="" /><span>Belanja</span><b>Rp0</b></div><div><img width="186" height="170" src="seni/k-tagihan.webp" alt="" /><span>Tagihan</span><b>Rp0</b></div><div><img width="167" height="170" src="seni/k-hiburan.webp" alt="" /><span>Hiburan</span><b>Rp0</b></div></div>
+  <p class="sr" aria-live="polite" data-kabar></p>
+</section>
+<section class="ruang" id="kalender">
+  <h2 class="padat">Lihat pengeluaranmu tanggal demi tanggal.</h2>
+  <div class="kal"><div class="hari"><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span></div><div class="kotak"><button type="button" aria-label="Tanggal 1"><i>1</i></button><button type="button" aria-label="Tanggal 2"><i>2</i></button><button type="button" aria-label="Tanggal 3"><i>3</i></button><button type="button" aria-label="Tanggal 4"><i>4</i></button><button type="button" aria-label="Tanggal 5"><i>5</i></button><button type="button" aria-label="Tanggal 6"><i>6</i></button><button type="button" aria-label="Tanggal 7"><i>7</i></button><button type="button" aria-label="Tanggal 8"><i>8</i></button><button type="button" aria-label="Tanggal 9"><i>9</i></button><button type="button" aria-label="Tanggal 10"><i>10</i></button><button type="button" aria-label="Tanggal 11"><i>11</i></button><button type="button" aria-label="Tanggal 12"><i>12</i></button><button type="button" aria-label="Tanggal 13"><i>13</i></button><button type="button" aria-label="Tanggal 14"><i>14</i></button><button type="button" aria-label="Tanggal 15"><i>15</i></button><button type="button" aria-label="Tanggal 16"><i>16</i></button><button type="button" aria-label="Tanggal 17"><i>17</i></button><button type="button" aria-label="Tanggal 18"><i>18</i></button><button type="button" aria-label="Tanggal 19"><i>19</i></button><button type="button" aria-label="Tanggal 20"><i>20</i></button><button type="button" aria-label="Tanggal 21"><i>21</i></button><button type="button" aria-label="Tanggal 22"><i>22</i></button><button type="button" aria-label="Tanggal 23"><i>23</i></button><button type="button" aria-label="Tanggal 24"><i>24</i></button><button type="button" aria-label="Tanggal 25"><i>25</i></button><button type="button" aria-label="Tanggal 26"><i>26</i></button><button type="button" aria-label="Tanggal 27"><i>27</i></button><button type="button" aria-label="Tanggal 28"><i>28</i></button></div></div>
+  <p class="rinci" aria-live="polite">Tanggal 12, belanja mingguan Rp215.000</p>
+  <div class="hp "><img src="layar/plan_calendar.webp" alt="Kalender PANTUR dengan warna di tiap tanggal" width="780" height="1688" loading="lazy" decoding="async" /></div>
+</section>
+<section class="ruang" id="tagihan">
+  <h2 class="padat">Bayar tagihan dulu. Sisanya aman dipakai.</h2>
+  <div class="gajian"><p><b data-aman>Rp4.000.000</b> <span data-aman-n>sisa uangmu</span></p></div>
+  <div class="stoples"><button type="button" data-n="1200000"><strong>Kos</strong><b>Rp1.200.000</b><span>besok</span></button><button type="button" data-n="310000"><strong>Listrik</strong><b>Rp310.000</b><span>2 hari lagi</span></button><button type="button" data-n="350000"><strong>Internet</strong><b>Rp350.000</b><span>3 hari lagi</span></button><button type="button" data-n="150000"><strong>BPJS</strong><b>Rp150.000</b><span>5 hari lagi</span></button></div>
+</section>
+<section class="ruang" id="arisan">
+  <h2 class="padat">Arisan dikocok di sini, utang juga tercatat.</h2>
+  <div class="drum"></div>
+  <div class="baki"><p aria-live="polite" data-giliran>Giliran siapa bulan ini?</p><button type="button" class="tombol" >Kocok arisan</button></div>
+  <div class="hp "><img src="layar/plan_debt.webp" alt="Halaman Utang berisi kartu kredit, cicilan motor, dan paylater" width="780" height="1688" loading="lazy" decoding="async" /></div>
+</section>
+<section class="ruang" id="investasi">
+  <h2 class="padat">Kalau rutin menabung, 10 tahun lagi jadi berapa?</h2>
+  <div class="tahun"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
+  <div class="setel"><label for="setor"><span data-setor>Rp500.000</span> tiap bulan</label><input id="setor" type="range" min="100000" max="2000000" step="50000" value="1000000" /><p class="jadi"><b data-jadi>Rp0</b></p><p class="kecil">Simulasi kalau hasilnya 6% setahun. Hasil investasi sungguhan bisa naik dan turun.</p></div>
+</section>
+<section class="ruang" id="grafik">
+  <h2 class="padat">Investasimu langsung jadi grafik.</h2>
+  <div class="garis"><button type="button" class="titik" data-seret data-v="5.1" aria-label="Titik 1, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="8.2" aria-label="Titik 2, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="7.1" aria-label="Titik 3, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="10.4" aria-label="Titik 4, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="9.1" aria-label="Titik 5, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="13.6" aria-label="Titik 6, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="12.3" aria-label="Titik 7, tarik naik atau turun"><b></b></button><button type="button" class="titik" data-seret data-v="17.7" aria-label="Titik 8, tarik naik atau turun"><b></b></button></div>
+  <div class="hp "><img src="layar/plan_investments.webp" alt="Halaman Investasi berisi nilai portofolio dan grafiknya" width="780" height="1688" loading="lazy" decoding="async" /></div>
+</section>
+<section class="ruang" id="kpr">
+  <h2 class="padat">KPR-nya sanggup atau tidak?</h2>
+  <div class="rumah"><p class="pk"><b data-pokok></b><span>pinjaman</span></p><p class="bg"><b data-bunga></b><span>bunga</span></p></div>
+  <div class="setel"><p class="jadi"><b data-cicil></b> <span>sebulan</span></p><label for="harga">Harga rumah <span data-harga></span></label><input id="harga" type="range" min="200" max="1000" step="25" value="700" /><label for="tenor">Lama cicilan <span data-tenor></span></label><input id="tenor" type="range" min="5" max="30" step="1" value="20" /><p class="kecil">Uang muka 20%, bunga tetap 9% setahun.</p></div>
+</section>
+<section class="ruang" id="mobil">
+  <h2 class="padat">Mobil bensin atau listrik?</h2>
+  <div class="setel"><label for="km">Dipakai <span data-km></span> sehari</label><input id="km" type="range" min="10" max="150" step="5" value="50" /><p class="kecil">Bensin Rp13.000 per liter, 12 km per liter. Listrik Rp1.700 per kWh, 15 kWh per 100 km.</p></div>
+  <div class="tangki"><div class="bn"><p><b data-bensin></b><span>bensin sebulan</span></p></div><div class="ls"><p><b data-listrik></b><span>listrik sebulan</span></p></div></div>
+</section>
+<section class="ruang" id="alat">
+  <h2 class="padat">Puluhan alat hitung untuk keputusan besar.</h2>
+  <div class="pasak"><button type="button" data-nama="KPR" aria-label="KPR"><img width="175" height="190" src="seni/h/kpr.webp" alt="" loading="lazy" /><span>KPR</span></button><button type="button" data-nama="Sewa atau beli rumah" aria-label="Sewa atau beli rumah"><img width="193" height="190" src="seni/h/rent-versus-buy.webp" alt="" loading="lazy" /><span>Sewa atau beli rumah</span></button><button type="button" data-nama="Dana darurat" aria-label="Dana darurat"><img width="168" height="190" src="seni/h/tpl-dana-darurat.webp" alt="" loading="lazy" /><span>Dana darurat</span></button><button type="button" data-nama="Biaya sekolah anak" aria-label="Biaya sekolah anak"><img width="171" height="190" src="seni/h/education.webp" alt="" loading="lazy" /><span>Biaya sekolah anak</span></button><button type="button" data-nama="Pensiun" aria-label="Pensiun"><img width="165" height="190" src="seni/h/retirement.webp" alt="" loading="lazy" /><span>Pensiun</span></button><button type="button" data-nama="Zakat" aria-label="Zakat"><img width="184" height="190" src="seni/h/zakat.webp" alt="" loading="lazy" /><span>Zakat</span></button><button type="button" data-nama="THR dan bonus" aria-label="THR dan bonus"><img width="191" height="190" src="seni/h/thr-bonus.webp" alt="" loading="lazy" /><span>THR dan bonus</span></button><button type="button" data-nama="Kenaikan gaji" aria-label="Kenaikan gaji"><img width="188" height="190" src="seni/h/naik-gaji.webp" alt="" loading="lazy" /><span>Kenaikan gaji</span></button><button type="button" data-nama="Pindah kerja" aria-label="Pindah kerja"><img width="182" height="190" src="seni/h/pindah-kerja.webp" alt="" loading="lazy" /><span>Pindah kerja</span></button><button type="button" data-nama="Gaji bersih" aria-label="Gaji bersih"><img width="191" height="190" src="seni/h/gaji-bersih.webp" alt="" loading="lazy" /><span>Gaji bersih</span></button><button type="button" data-nama="Haji dan umrah" aria-label="Haji dan umrah"><img width="166" height="190" src="seni/h/haji-umrah.webp" alt="" loading="lazy" /><span>Haji dan umrah</span></button><button type="button" data-nama="Punya anak" aria-label="Punya anak"><img width="197" height="190" src="seni/h/punya-anak.webp" alt="" loading="lazy" /><span>Punya anak</span></button><button type="button" data-nama="Nabung DP" aria-label="Nabung DP"><img width="182" height="190" src="seni/h/tpl-nabung-dp.webp" alt="" loading="lazy" /><span>Nabung DP</span></button><button type="button" data-nama="Pindah rumah" aria-label="Pindah rumah"><img width="204" height="190" src="seni/h/pindah-rumah.webp" alt="" loading="lazy" /><span>Pindah rumah</span></button><button type="button" data-nama="Pindah pinjaman" aria-label="Pindah pinjaman"><img width="203" height="190" src="seni/h/pindah-pinjaman.webp" alt="" loading="lazy" /><span>Pindah pinjaman</span></button><button type="button" data-nama="Patungan" aria-label="Patungan"><img width="211" height="190" src="seni/h/bagi-bersama.webp" alt="" loading="lazy" /><span>Patungan</span></button><button type="button" data-nama="Hasil ojol" aria-label="Hasil ojol"><img width="181" height="190" src="seni/h/tpl-lab-ojol.webp" alt="" loading="lazy" /><span>Hasil ojol</span></button><button type="button" data-nama="Daya beli" aria-label="Daya beli"><img width="168" height="190" src="seni/h/tpl-daya-beli.webp" alt="" loading="lazy" /><span>Daya beli</span></button><button type="button" data-nama="Asuransi" aria-label="Asuransi"><img width="176" height="190" src="seni/h/perlindungan.webp" alt="" loading="lazy" /><span>Asuransi</span></button><button type="button" data-nama="Rehat kerja" aria-label="Rehat kerja"><img width="194" height="190" src="seni/h/rehat-kerja.webp" alt="" loading="lazy" /><span>Rehat kerja</span></button><button type="button" data-nama="Gaji lawan inflasi" aria-label="Gaji lawan inflasi"><img width="237" height="190" src="seni/h/gaji-inflasi.webp" alt="" loading="lazy" /><span>Gaji lawan inflasi</span></button><button type="button" data-nama="Untung usaha" aria-label="Untung usaha"><img width="188" height="190" src="seni/h/lab-usaha.webp" alt="" loading="lazy" /><span>Untung usaha</span></button><button type="button" data-nama="Uang cukup sampai kapan" aria-label="Uang cukup sampai kapan"><img width="166" height="190" src="seni/h/runway.webp" alt="" loading="lazy" /><span>Uang cukup sampai kapan</span></button><button type="button" data-nama="Sanggup beli tidak" aria-label="Sanggup beli tidak"><img width="184" height="190" src="seni/h/affordability.webp" alt="" loading="lazy" /><span>Sanggup beli tidak</span></button></div>
+</section>
+<section class="ruang" id="denah">
+  <h2 class="padat">Gambar denah rumahmu, lalu hitung biaya renovasinya.</h2>
+  <div class="panggung" data-seret aria-label="Rumah tiga dimensi, geser untuk memutar" role="img"></div>
+  <div class="renov"><button type="button" class="pilih" data-r="cat" aria-pressed="false"><span>Cat ulang dinding</span><b></b></button><button type="button" class="pilih" data-r="lantai" aria-pressed="false"><span>Ganti lantai</span><b></b></button><button type="button" class="pilih" data-r="atap" aria-pressed="false"><span>Pasang atap</span><b></b></button><p class="jadi"><b data-total>Rp0</b></p><p class="kecil">Perkiraan biaya, rumah 36 m².</p></div>
+</section>
+<section class="ruang" id="usaha">
+  <h2 class="padat">Punya jualan? Kasir dan struknya sudah ada.</h2>
+  <div class="rak"><button type="button" data-h="16000" data-u="4000" data-n="Kopi bubuk"><img width="222" height="220" src="seni/kopi.webp" alt="" loading="lazy" /><span>Kopi bubuk</span><b>Rp16.000</b></button><button type="button" data-h="29000" data-u="3000" data-n="Telur 1 kg"><img width="205" height="220" src="seni/telur.webp" alt="" loading="lazy" /><span>Telur 1 kg</span><b>Rp29.000</b></button><button type="button" data-h="74000" data-u="6000" data-n="Beras 5 kg"><img width="209" height="220" src="seni/beras.webp" alt="" loading="lazy" /><span>Beras 5 kg</span><b>Rp74.000</b></button><button type="button" data-h="19000" data-u="2500" data-n="Minyak 1 L"><img width="179" height="220" src="seni/minyak.webp" alt="" loading="lazy" /><span>Minyak 1 L</span><b>Rp19.000</b></button><button type="button" data-h="17000" data-u="3500" data-n="Roti tawar"><img width="222" height="220" src="seni/roti.webp" alt="" loading="lazy" /><span>Roti tawar</span><b>Rp17.000</b></button><button type="button" data-h="21000" data-u="3000" data-n="Susu UHT 1 L"><img width="221" height="220" src="seni/susu.webp" alt="" loading="lazy" /><span>Susu UHT 1 L</span><b>Rp21.000</b></button></div>
+  <div class="kasir"><div class="celah"></div><div class="struk"><strong>Toko Bu Sari</strong><ul></ul><p>Total <b data-tot>Rp0</b></p></div></div>
+  <div class="untung"><p><b data-untung>Rp0</b><span>untungmu</span></p></div>
+  <div class="hp "><img src="layar/laporan.webp" alt="Laporan usaha berisi omzet, laba bersih, dan jumlah penjualan" width="780" height="1688" loading="lazy" decoding="async" /></div>
+</section>
+<section class="ruang" id="nikah">
+  <h2 class="padat">Rencanakan nikah, sampai undangannya.</h2>
+  <div class="kartu"><button type="button" class="und minang" aria-label="Undangan minang" style="--k:url(seni/u-minang-kertas.webp);--l:url(seni/u-minang-lengkung.webp)"><span><small>Pernikahan</small><b>Rani</b><em>dan</em><b>Fajar</b><small>14 Februari 2027</small></span></button><button type="button" class="und sakura" aria-label="Undangan sakura" style="--k:url(seni/u-sakura-kertas.webp);--l:url(seni/u-sakura-lengkung.webp)"><span><small>Pernikahan</small><b>Dina</b><em>dan</em><b>Raka</b><small>6 Juni 2027</small></span></button><button type="button" class="und zamrud" aria-label="Undangan zamrud" style="--k:url(seni/u-zamrud-kertas.webp);--l:url(seni/u-zamrud-lengkung.webp)"><span><small>Pernikahan</small><b>Maya</b><em>dan</em><b>Arif</b><small>18 September 2027</small></span></button></div>
+  <div class="hp "><img src="layar/future_tools_wedding.webp" alt="Perencana Nikah berisi hitung mundur, tugas, vendor, dan tamu" width="780" height="1688" loading="lazy" decoding="async" /></div>
+  <div class="telaga"></div>
+</section>
+<section class="ruang" id="berdua">
+  <h2 class="padat">Atur uang berdua, yang pribadi tetap pribadi.</h2>
+  <div class="hati"><p>uang<br/>bersama</p></div>
+  <button type="button" class="tombol siram a" >Isi dari kamu</button><button type="button" class="tombol siram b" >Isi dari dia</button>
+  <div class="hp "><img src="layar/berdua.webp" alt="Halaman Berdua berisi hari bersama, rencana, dan dompet" width="780" height="1688" loading="lazy" decoding="async" /></div>
+</section>
+<section class="ruang" id="tunas">
+  <h2 class="padat">Rajin mencatat, tanamanmu ikut tumbuh.</h2>
+  <div class="pot"></div>
+  <button type="button" class="tombol" data-siram>Siram</button>
+</section>
+<section class="ruang" id="lemari">
+  <h2 class="padat">Dandani Tetes sesukamu.</h2>
+  <div class="badan"><img src="seni/tetes-senang.webp" alt="Tetes" width="620" height="620" loading="lazy" /></div>
+  <div class="baju"><button type="button" data-b="buah-stroberi" data-s="kepala" aria-pressed="false" aria-label="Topi stroberi"><img width="106" height="79" src="seni/b/i-buah-stroberi.webp" alt="" loading="lazy" /></button><button type="button" data-b="hutan-jamur" data-s="kepala" aria-pressed="false" aria-label="Topi jamur"><img width="136" height="75" src="seni/b/i-hutan-jamur.webp" alt="" loading="lazy" /></button><button type="button" data-b="hewan-bebek" data-s="kepala" aria-pressed="false" aria-label="Topi bebek"><img width="185" height="87" src="seni/b/i-hewan-bebek.webp" alt="" loading="lazy" /></button><button type="button" data-b="imlek-kambing" data-s="kepala" aria-pressed="false" aria-label="Topi kambing"><img width="170" height="92" src="seni/b/i-imlek-kambing.webp" alt="" loading="lazy" /></button><button type="button" data-b="buah-jeruk" data-s="kepala" aria-pressed="false" aria-label="Topi jeruk"><img width="118" height="92" src="seni/b/i-buah-jeruk.webp" alt="" loading="lazy" /></button><button type="button" data-b="blangkon" data-s="kepala" aria-pressed="false" aria-label="Blangkon"><img width="136" height="43" src="seni/b/i-blangkon.webp" alt="" loading="lazy" /></button><button type="button" data-b="astronot" data-s="kepala" aria-pressed="false" aria-label="Helm astronot"><img width="137" height="150" src="seni/b/i-astronot.webp" alt="" loading="lazy" /></button><button type="button" data-b="cuaca-kacamata-terik" data-s="mata" aria-pressed="false" aria-label="Kacamata bundar"><img width="156" height="69" src="seni/b/i-cuaca-kacamata-terik.webp" alt="" loading="lazy" /></button><button type="button" data-b="kacamatahitam" data-s="mata" aria-pressed="false" aria-label="Kacamata hitam"><img width="132" height="40" src="seni/b/i-kacamatahitam.webp" alt="" loading="lazy" /></button><button type="button" data-b="pemuda-jas-almamater" data-s="badan" aria-pressed="false" aria-label="Jas almamater"><img width="140" height="119" src="seni/b/i-pemuda-jas-almamater.webp" alt="" loading="lazy" /></button><button type="button" data-b="kota-mural" data-s="badan" aria-pressed="false" aria-label="Baju mural"><img width="140" height="119" src="seni/b/i-kota-mural.webp" alt="" loading="lazy" /></button><button type="button" data-b="transport-jas-ojek" data-s="badan" aria-pressed="false" aria-label="Jas hujan ojek"><img width="258" height="138" src="seni/b/i-transport-jas-ojek.webp" alt="" loading="lazy" /></button><button type="button" data-b="anak-balon-warna" data-s="tangan" aria-pressed="false" aria-label="Balon"><img width="98" height="150" src="seni/b/i-anak-balon-warna.webp" alt="" loading="lazy" /></button><button type="button" data-b="payungkertas" data-s="tangan" aria-pressed="false" aria-label="Payung kertas"><img width="149" height="150" src="seni/b/i-payungkertas.webp" alt="" loading="lazy" /></button><button type="button" data-b="matahari" data-s="tangan" aria-pressed="false" aria-label="Bunga matahari"><img width="69" height="150" src="seni/b/i-matahari.webp" alt="" loading="lazy" /></button><button type="button" data-b="taman-kuda-putar" data-s="tangan" aria-pressed="false" aria-label="Kuda putar"><img width="121" height="150" src="seni/b/i-taman-kuda-putar.webp" alt="" loading="lazy" /></button></div>
+</section>
+<section class="ruang" id="main">
+  <h2 class="padat">Ada permainannya juga.</h2>
+  <div class="renang"></div>
+</section>
+<section class="ruang" id="belajar">
+  <h2 class="padat">Belajar uang dari nol, baca kabar ekonomi tiap hari.</h2>
+  <div class="hp satu"><img src="layar/belajar.webp" alt="PANTUR Academy berisi kategori pelajaran ekonomi dan keuangan" width="780" height="1688" loading="lazy" decoding="async" /></div><div class="hp dua"><img src="layar/plan_kabar.webp" alt="Halaman Kabar ekonomi dan keuangan" width="780" height="1688" loading="lazy" decoding="async" /></div>
+  <div class="tangga"></div>
+</section>
+<section class="ruang" id="widget">
+  <h2 class="padat">Uangmu kelihatan dari layar depan.</h2>
+  <div class="layar"><img class="w-saldo" width="640" height="352" src="seni/w/saldo.webp" alt="Widget total saldo" loading="lazy" /><img class="w-tetes" width="312" height="352" src="seni/w/tetes.webp" alt="Widget Tetes" loading="lazy" /><img class="w-kalender" width="501" height="420" src="seni/w/kalender.webp" alt="Widget kalender dan tagihan" loading="lazy" /><img class="w-kategori" width="640" height="352" src="seni/w/kategori.webp" alt="Widget pengeluaran per kategori" loading="lazy" /><img class="w-runtun" width="312" height="352" src="seni/w/runtun.webp" alt="Widget hari beruntun" loading="lazy" /><img class="w-nabung" width="640" height="352" src="seni/w/nabung.webp" alt="Widget target tabungan" loading="lazy" /><img class="w-ketik" width="373" height="420" src="seni/w/ketik.webp" alt="Widget catat langsung" loading="lazy" /><img class="w-berdua" width="312" height="352" src="seni/w/berdua.webp" alt="Widget Berdua" loading="lazy" /><img class="w-lunas" width="501" height="420" src="seni/w/lunas.webp" alt="Widget tagihan" loading="lazy" /><img class="w-harga" width="640" height="352" src="seni/w/harga.webp" alt="Widget harga pasar" loading="lazy" /></div>
+</section>
+<section class="ruang" id="rahasia">
+  <h2 class="padat">Tanpa akun. Tanpa iklan. Catatanmu tetap di ponselmu.</h2>
+  <div class="kedap" data-seret aria-label="Ponsel berisi air, geser untuk mengocok" role="img"></div>
+</section>
+<section class="ruang" id="tonton">
+  <h2 class="padat">Lihat PANTUR dalam satu menit.</h2>
+  <div class="tv"><video playsinline preload="none" poster="media/demo.webp" src="media/demo.mp4"></video><button type="button" class="putar" aria-label="Putar video demo"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.700L8.500 3.600A1 1 0 0 0 7 4.500Z"/></svg></button></div>
+</section>
+<section class="ruang" id="akhir">
+  <h2 class="padat">Sekarang ketahuan gajimu ke mana.</h2>
+  <div class="tanah"></div>
+  <div class="ajak"><a class="tombol besar" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">Coba di Google Play</a><p>Gratis dan masih diuji terbatas. Belum terdaftar? <a href="mailto:meriaworks.id@gmail.com?subject=Ingin%20jadi%20penguji%20PANTUR">Minta undangan lewat email</a>.</p></div>
+  <footer><span>© 2026 Meria</span><nav aria-label="Tautan kaki"><a href="https://pantur-relay.pantur.workers.dev/privacy">Kebijakan privasi</a><a href="../">Meriaworks</a></nav></footer>
+</section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Meria · PANTUR</span>
-    <nav aria-label="Tautan kaki">
-      <a href="https://pantur-relay.pantur.workers.dev/privacy">Kebijakan privasi</a>
-      <a href="../">Meriaworks</a>
-    </nav>
-  </div>
-</footer>
-
-<div class="music" id="music">
-  <button type="button" id="musicToggle" aria-label="Putar musik PANTUR">
-    <span class="ico"><svg class="play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span>
-    <span class="title" id="musicTitle">Musik PANTUR</span>
-  </button>
-  <button type="button" class="next" id="musicNext" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13a1 1 0 0 0 1.6.8l8.4-6.5a1 1 0 0 0 0-1.6L5.6 4.7A1 1 0 0 0 4 5.5ZM16 5h3v14h-3z"/></svg></button>
-</div>
-
-<script>
-(() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-
-  /* ── Isinya: satu layar, daftar fitur memilih rekamannya; lanjut sendiri saat rekaman selesai. ── */
-  const clip = document.getElementById("clip"), now = document.getElementById("now");
-  const items = [...document.querySelectorAll("#features button")];
-  let current = 0, clipInView = false;
-  const show = (i, play) => {
-    current = (i + items.length) % items.length;
-    items.forEach((b, k) => b.setAttribute("aria-pressed", String(k === current)));
-    const name = items[current].dataset.clip;
-    clip.poster = `media/clips/${name}.webp`;
-    clip.src = `media/clips/${name}.mp4`;
-    now.textContent = items[current].querySelector("small").textContent;
-    if (play && !reduced) clip.play().catch(() => {});
-  };
-  items.forEach((b, i) => b.addEventListener("click", () => show(i, true)));
-  clip.addEventListener("ended", () => { if (clipInView) show(current + 1, true); });
-  new IntersectionObserver(([e]) => {
-    clipInView = e.isIntersecting;
-    if (!clipInView) clip.pause();
-    else if (!clip.src) show(0, true);
-    else if (!reduced) clip.play().catch(() => {});
-  }, { threshold: 0.4 }).observe(clip);
-
-  /* ── Video demo: tombol putar besar, lalu kendali bawaan peramban. ── */
-  const film = document.getElementById("film"), player = document.getElementById("player");
-  document.getElementById("filmPlay").addEventListener("click", () => { player.classList.add("on"); film.controls = true; film.play().catch(() => {}); });
-
-  /* ── Tetes: sentuh untuk menyapa, "catat" untuk menyiram tunas. Wajahnya lapisan asli dari aplikasi. ── */
-  const drop = document.getElementById("drop"), face = document.getElementById("face"), say = document.getElementById("say");
-  const faceSrc = (n) => `media/tetes/face-${n}.webp`;
-  ["senang", "tertawa", "kaget", "cinta", "kedip", "lambai", "semangat", "bangga"].forEach((n) => { new Image().src = faceSrc(n); });
-  let rest = 0, sayTimer = 0;
-  const react = (expr, line) => {
-    face.src = faceSrc(expr);
-    drop.classList.remove("hop"); void drop.offsetWidth; if (!reduced) drop.classList.add("hop");
-    say.textContent = line; say.classList.add("show");
-    clearTimeout(rest); clearTimeout(sayTimer);
-    rest = setTimeout(() => { face.src = faceSrc("biasa"); }, 1800);
-    sayTimer = setTimeout(() => say.classList.remove("show"), 2200);
-  };
-  /* bunyi kecil buatan sendiri, tanpa berkas */
-  let ac;
-  const boop = (f1, f2) => {
-    try {
-      ac ||= new (window.AudioContext || window.webkitAudioContext)();
-      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-      o.type = "sine"; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + 0.16);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
-      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.3);
-    } catch {}
-  };
-  const pokes = [["senang", "Hai!"], ["tertawa", "Hehe, geli."], ["kaget", "Eh, kaget!"], ["cinta", "Aku suka kamu."], ["semangat", "Sudah catat hari ini?"], ["lambai", "Aku Tetes."]];
-  let poke = 0;
-  drop.addEventListener("click", () => { const [e, l] = pokes[poke++ % pokes.length]; react(e, l); boop(520, 880); });
-  /* kedip sesekali */
-  setInterval(() => { if (!face.src.endsWith("face-biasa.webp")) return; face.src = faceSrc("kedip"); setTimeout(() => { if (face.src.endsWith("face-kedip.webp")) face.src = faceSrc("biasa"); }, 160); }, 3800);
-
-  const sprout = document.getElementById("sprout"), rain = document.getElementById("rain");
-  const sizes = [.35, .5, .65, .8, 1];
-  let grown = 0;
-  const water = document.getElementById("water");
-  water.addEventListener("click", () => {
-    if (grown === sizes.length - 1) { grown = 0; sprout.style.setProperty("--g", sizes[0]); water.textContent = "Catat satu pengeluaran"; return; }
-    rain.classList.remove("fall"); void rain.offsetWidth; rain.classList.add("fall");
-    setTimeout(() => {
-      grown = Math.min(sizes.length - 1, grown + 1);
-      sprout.style.setProperty("--g", sizes[grown]);
-      if (grown === sizes.length - 1) { react("bangga", "Tunasnya sudah besar!"); water.textContent = "Mulai lagi"; }
-      else react("senang", "Tunasnya tumbuh.");
-      boop(660, 990);
-    }, reduced ? 0 : 620);
-  });
-
-  /* ── Musik PANTUR: pelan, mulai setelah sentuhan pertama (aturan peramban), bisa dimatikan dan diingat. ── */
-  const songs = [
-    ["pantur", "PANTUR"], ["tetes-demi-tetes", "Tetes demi Tetes"], ["uang-aman-dipakai", "Uang aman dipakai"], ["catat-pengeluaran", "Catat pengeluaran"],
-    ["gajian-lewat-mana", "Gajian Lewat Mana"], ["pelan-pelan-jadi-teratur", "Pelan-Pelan Jadi Teratur"], ["tetes-dan-tunas", "Tetes dan Tunas"], ["tanggal-tagihan", "Tanggal tagihan"],
-    ["tujuan-dan-mimpi", "Tujuan dan mimpi"], ["masukin-dulu-ke-wishlist", "Masukin Dulu ke Wishlist"], ["rumah-dan-kpr", "Rumah dan KPR"], ["buku-harga-dan-hemat-belanja", "Buku harga dan hemat belanja"],
-    ["bareng-bareng-kita-atur", "Bareng-Bareng Kita Atur"], ["bersama-keluarga", "Bersama keluarga"], ["offline-dan-privasi", "Offline dan privasi"], ["penutup", "Penutup"],
-  ];
-  /* lagu PANTUR dulu, sisanya diacak tiap kunjungan */
-  const order = [0, ...songs.slice(1).map((_, i) => i + 1).sort(() => Math.random() - 0.5)];
-  const VOLUME = 0.22;
-  const audio = new Audio(); audio.preload = "none"; audio.volume = VOLUME;
-  const box = document.getElementById("music"), toggle = document.getElementById("musicToggle"), title = document.getElementById("musicTitle");
-  let track = 0, wanted = store.get("pantur-music") !== "off", started = false, heldByFilm = false;
-  const load = (k) => { track = (k + order.length) % order.length; const [file, name] = songs[order[track]]; audio.src = `media/music/${file}.m4a`; title.textContent = name; };
-  const ui = () => { const on = !audio.paused; box.classList.toggle("on", on); toggle.setAttribute("aria-label", on ? "Jeda musik" : "Putar musik PANTUR"); };
-  const start = () => { if (!audio.src) load(0); audio.play().then(ui).catch(ui); };
-  audio.addEventListener("ended", () => { load(track + 1); start(); });
-  audio.addEventListener("pause", ui); audio.addEventListener("play", ui);
-  toggle.addEventListener("click", (e) => {
-    e.stopPropagation(); started = true;
-    if (audio.paused) { wanted = true; store.set("pantur-music", "on"); start(); } else { wanted = false; store.set("pantur-music", "off"); audio.pause(); }
-  });
-  document.getElementById("musicNext").addEventListener("click", (e) => { e.stopPropagation(); load(track + 1); start(); });
-  /* sentuhan di tombol musik atau tombol video punya urusannya sendiri, jadi bukan pemicu */
-  const firstTouch = (e) => {
-    if (started || e.target.closest?.("#music, #player")) return;
-    started = true; if (wanted) start();
-  };
-  addEventListener("pointerdown", firstTouch, { capture: true });
-  addEventListener("keydown", firstTouch, { capture: true });
-  /* video demo punya suaranya sendiri: musik berhenti dulu, lanjut lagi setelahnya */
-  film.addEventListener("play", () => { if (!audio.paused) { heldByFilm = true; audio.pause(); } });
-  const resume = () => { if (heldByFilm) { heldByFilm = false; if (wanted) start(); } };
-  film.addEventListener("pause", resume); film.addEventListener("ended", resume);
-})();
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
