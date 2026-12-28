@@ -159,7 +159,7 @@ footer{display:flex;justify-content:space-between;gap:20px;width:100%;color:#fff
  .rinci{min-height:2.95em}.kotak button{padding:9px}.kal{min-height:330px}
  #tagihan{grid-template:auto 230px 460px/1fr}.stoples{grid-template-columns:1fr 1fr;gap:34px 22px}.stoples button:nth-child(1){margin-left:40px}.stoples button:nth-child(2){margin-right:40px}
  #arisan .drum{height:auto;width:min(84vw,360px)}.baki{flex-direction:column;gap:14px}
- .tahun{min-height:320px;margin:62px -8px 0}.rumah{min-height:430px;margin-top:62px}.tangki b{font-size:23px}.stoples b{font-size:16px}.tangki{min-height:360px;gap:14px}
+ .tahun{min-height:320px;margin:62px -8px 0}.rumah{min-height:430px;margin-top:62px}.tangki b{font-size:23px}.stoples b{font-size:14px}.tangki{min-height:360px;gap:14px}
  .pasak{min-height:830px}.pasak span{font-size:13px}#tunas .tombol{left:50%;translate:-50% 0;bottom:3px;padding:15px 40px}#tunas{padding-bottom:64px}.panggung{min-height:430px;margin:0 -18px}.renov{max-width:none}
  .kasir{height:330px;width:250px}.und small{font-size:12px}.kartu{min-height:380px;margin:0 6px}.und{height:380px}.und[data-p="1"]{translate:-14% 3%}.und[data-p="2"]{translate:-86% 3%}
  #berdua{grid-template-columns:1fr 1fr}#berdua h2,#berdua .hati,#berdua .hp{grid-column:1/3!important}.siram{padding:16px 14px}.hati{min-height:340px!important}
