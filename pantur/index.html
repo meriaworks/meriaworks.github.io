@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="memuat">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,7 +12,7 @@
 <meta property="og:title" content="Gajimu habis ke mana?" /><meta property="og:description" content="PANTUR mencatat uangmu, mengingatkan tagihan, dan membantumu menghitung hal besar." />
 <meta property="og:image" content="https://meriaworks.github.io/pantur/og.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="font/pjs.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="air.wasm?v=2" as="fetch" crossorigin />
-<link rel="stylesheet" href="gaya.css?v=5" />
+<link rel="stylesheet" href="gaya.css?v=7" />
 </head>
 <body>
 <canvas id="air" aria-hidden="true"></canvas>
@@ -20,7 +20,7 @@
   <a class="logo" href="#buka" aria-label="PANTUR, ke awal halaman"><svg viewBox="0 0 122 120" aria-hidden="true"><path fill="#074F47" d="M57 113C29 110 10 90 10 57C37 59 57 78 57 113Z"/><path fill="#008676" d="M64 113C64 80 82 54 111 46C111 82 91 106 64 113Z"/><path fill="#32AD7E" d="M57 76C44 45 62 9 110 7C107 31 94 38 80 47C70 54 63 62 57 76Z"/><circle cx="27" cy="32" r="15" fill="#D39331"/></svg><b>PANTUR</b></a>
   <button class="suara" type="button" aria-pressed="false" aria-label="Nyalakan musik"><i></i><i></i><i></i><i></i></button>
   <a class="tombol kecil dukung" href="https://meria.myr.id/donate/dukung-meria-works-membuat-produk-digital-lokal-yang-terjangkau" target="_blank" rel="noopener" aria-label="Dukung PANTUR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.700C5.200 16.100 2.500 12.600 2.500 8.700 2.500 5.700 4.800 3.500 7.500 3.500c1.800 0 3.500 1 4.500 2.600 1-1.600 2.700-2.600 4.500-2.600 2.700 0 5 2.200 5 5.200 0 3.900-2.700 7.400-9.500 12Z"/></svg><span>Dukung</span></a>
-  <a class="tombol kecil" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener" aria-label="Coba PANTUR">Coba<i>PANTUR</i></a>
+  <a class="tombol kecil" href="https://forms.gle/iAV4UK6YSJnmCeZ19" rel="noopener" aria-label="Daftar beta PANTUR untuk Android"><span>Ikut</span><i>Beta</i></a>
 </header>
 <main>
 <section class="ruang" id="buka">
@@ -36,9 +36,9 @@
 </section>
 <section class="ruang" id="catat">
   <h2 class="padat">Ketik atau foto struknya, langsung tercatat.</h2>
-  <form class="mesin" autocomplete="off"><label class="sr" for="tulis">Tulis pengeluaranmu</label><input id="tulis" maxlength="60" placeholder="kopi 25rb" enterkeyhint="done" /><button type="button" class="alat kam" aria-label="Contoh catat dengan foto struk"><svg viewBox="0 0 24 24"><path d="M9.4 4a2 2 0 0 0-1.7 1L6.9 6.5H5A2.5 2.5 0 0 0 2.500 9v8.500A2.500 2.500 0 0 0 5 20h14a2.500 2.500 0 0 0 2.500-2.500V9A2.500 2.500 0 0 0 19 6.500h-1.900L16.300 5a2 2 0 0 0-1.700-1ZM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg></button><button class="tombol" type="submit">Catat</button></form>
+  <form class="mesin" onsubmit="return false" autocomplete="off"><label class="sr" for="tulis">Tulis pengeluaranmu</label><input id="tulis" aria-describedby="kabar" maxlength="60" placeholder="kopi 25rb" enterkeyhint="done" /><button type="button" class="alat kam" aria-label="Contoh catat dengan foto struk"><svg viewBox="0 0 24 24"><path d="M9.4 4a2 2 0 0 0-1.7 1L6.9 6.5H5A2.5 2.5 0 0 0 2.500 9v8.500A2.500 2.500 0 0 0 5 20h14a2.500 2.500 0 0 0 2.500-2.500V9A2.500 2.500 0 0 0 19 6.500h-1.900L16.300 5a2 2 0 0 0-1.700-1ZM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg></button><button class="tombol" type="submit">Catat</button></form>
   <div class="tabung"><div><img width="164" height="170" src="seni/k-makan.webp" alt="" /><span>Makan</span><b>Rp0</b></div><div><img width="187" height="170" src="seni/k-transportasi.webp" alt="" /><span>Transportasi</span><b>Rp0</b></div><div><img width="145" height="170" src="seni/k-belanja.webp" alt="" /><span>Belanja</span><b>Rp0</b></div><div><img width="186" height="170" src="seni/k-tagihan.webp" alt="" /><span>Tagihan</span><b>Rp0</b></div><div><img width="167" height="170" src="seni/k-hiburan.webp" alt="" /><span>Hiburan</span><b>Rp0</b></div></div>
-  <p class="sr" aria-live="polite" data-kabar></p>
+  <p id="kabar" class="kabar" aria-live="polite" data-kabar></p>
 </section>
 <section class="ruang" id="kalender">
   <h2 class="padat">Lihat pengeluaranmu tanggal demi tanggal.</h2>
@@ -60,7 +60,7 @@
 <section class="ruang" id="investasi">
   <h2 class="padat">Kalau rutin menabung, 10 tahun lagi jadi berapa?</h2>
   <div class="tahun"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
-  <div class="setel"><label for="setor"><span data-setor>Rp500.000</span> tiap bulan</label><input id="setor" type="range" min="100000" max="2000000" step="50000" value="1000000" /><p class="jadi"><b data-jadi>Rp0</b></p><p class="kecil">Simulasi kalau hasilnya 6% setahun. Hasil investasi sungguhan bisa naik dan turun.</p></div>
+  <div class="setel"><label for="setor"><span data-setor>Rp1.000.000</span> tiap bulan</label><input id="setor" type="range" min="100000" max="2000000" step="50000" value="1000000" /><p class="jadi"><b data-jadi>Rp0</b></p><p class="kecil">Simulasi kalau hasilnya 6% setahun. Hasil investasi sungguhan bisa naik dan turun.</p></div>
 </section>
 <section class="ruang" id="grafik">
   <h2 class="padat">Investasimu langsung jadi grafik.</h2>
@@ -83,19 +83,19 @@
 </section>
 <section class="ruang" id="denah">
   <h2 class="padat">Gambar denah rumahmu, lalu hitung biaya renovasinya.</h2>
-  <div class="panggung" data-seret aria-label="Rumah tiga dimensi, geser untuk memutar" role="img"></div>
+  <div class="panggung" tabindex="0" data-seret aria-label="Rumah tiga dimensi, geser untuk memutar" role="img"></div>
   <div class="renov"><button type="button" class="pilih" data-r="cat" aria-pressed="false"><span>Cat ulang dinding</span><b></b></button><button type="button" class="pilih" data-r="lantai" aria-pressed="false"><span>Ganti lantai</span><b></b></button><button type="button" class="pilih" data-r="atap" aria-pressed="false"><span>Pasang atap</span><b></b></button><p class="jadi"><b data-total>Rp0</b></p><p class="kecil">Perkiraan biaya, rumah 36 m².</p></div>
 </section>
 <section class="ruang" id="usaha">
   <h2 class="padat">Punya jualan? Kasir dan struknya sudah ada.</h2>
   <div class="rak"><button type="button" data-h="16000" data-u="4000" data-n="Kopi bubuk"><img width="222" height="220" src="seni/kopi.webp" alt="" loading="lazy" /><span>Kopi bubuk</span><b>Rp16.000</b></button><button type="button" data-h="29000" data-u="3000" data-n="Telur 1 kg"><img width="205" height="220" src="seni/telur.webp" alt="" loading="lazy" /><span>Telur 1 kg</span><b>Rp29.000</b></button><button type="button" data-h="74000" data-u="6000" data-n="Beras 5 kg"><img width="209" height="220" src="seni/beras.webp" alt="" loading="lazy" /><span>Beras 5 kg</span><b>Rp74.000</b></button><button type="button" data-h="19000" data-u="2500" data-n="Minyak 1 L"><img width="179" height="220" src="seni/minyak.webp" alt="" loading="lazy" /><span>Minyak 1 L</span><b>Rp19.000</b></button><button type="button" data-h="17000" data-u="3500" data-n="Roti tawar"><img width="222" height="220" src="seni/roti.webp" alt="" loading="lazy" /><span>Roti tawar</span><b>Rp17.000</b></button><button type="button" data-h="21000" data-u="3000" data-n="Susu UHT 1 L"><img width="221" height="220" src="seni/susu.webp" alt="" loading="lazy" /><span>Susu UHT 1 L</span><b>Rp21.000</b></button></div>
-  <div class="kasir"><div class="celah"></div><div class="struk"><strong>Toko Bu Sari</strong><ul></ul><p>Total <b data-tot>Rp0</b></p></div></div>
+  <div class="kasir"><div class="celah"></div><div class="struk" aria-live="polite"><strong>Toko Bu Sari</strong><ul></ul><p>Total <b data-tot>Rp0</b></p></div></div>
   <div class="untung"><p><b data-untung>Rp0</b><span>untungmu</span></p></div>
   <div class="hp "><img src="layar/laporan.webp" alt="Laporan usaha berisi omzet, laba bersih, dan jumlah penjualan" width="780" height="1688" loading="lazy" decoding="async" /></div>
 </section>
 <section class="ruang" id="nikah">
   <h2 class="padat">Rencanakan nikah, sampai undangannya.</h2>
-  <div class="kartu"><button type="button" class="und minang" aria-label="Undangan minang" style="--k:url(seni/u-minang-kertas.webp);--l:url(seni/u-minang-lengkung.webp)"><span><small>Pernikahan</small><b>Rani</b><em>dan</em><b>Fajar</b><small>14 Februari 2027</small></span></button><button type="button" class="und sakura" aria-label="Undangan sakura" style="--k:url(seni/u-sakura-kertas.webp);--l:url(seni/u-sakura-lengkung.webp)"><span><small>Pernikahan</small><b>Dina</b><em>dan</em><b>Raka</b><small>6 Juni 2027</small></span></button><button type="button" class="und zamrud" aria-label="Undangan zamrud" style="--k:url(seni/u-zamrud-kertas.webp);--l:url(seni/u-zamrud-lengkung.webp)"><span><small>Pernikahan</small><b>Maya</b><em>dan</em><b>Arif</b><small>18 September 2027</small></span></button></div>
+  <div class="kartu"><button type="button" data-p="0" class="und minang" aria-label="Undangan minang" style="--k:url(seni/u-minang-kertas.webp);--l:url(seni/u-minang-lengkung.webp)"><span><small>Pernikahan</small><b>Rani</b><em>dan</em><b>Fajar</b><small>14 Februari 2027</small></span></button><button type="button" data-p="1" class="und sakura" aria-label="Undangan sakura" style="--k:url(seni/u-sakura-kertas.webp);--l:url(seni/u-sakura-lengkung.webp)"><span><small>Pernikahan</small><b>Dina</b><em>dan</em><b>Raka</b><small>6 Juni 2027</small></span></button><button type="button" data-p="2" class="und zamrud" aria-label="Undangan zamrud" style="--k:url(seni/u-zamrud-kertas.webp);--l:url(seni/u-zamrud-lengkung.webp)"><span><small>Pernikahan</small><b>Maya</b><em>dan</em><b>Arif</b><small>18 September 2027</small></span></button></div>
   <div class="hp "><img src="layar/future_tools_wedding.webp" alt="Perencana Nikah berisi hitung mundur, tugas, vendor, dan tamu" width="780" height="1688" loading="lazy" decoding="async" /></div>
   <div class="telaga"></div>
 </section>
@@ -130,20 +130,22 @@
 </section>
 <section class="ruang" id="rahasia">
   <h2 class="padat">Tanpa akun. Tanpa iklan. Catatanmu tetap di ponselmu.</h2>
-  <div class="kedap" data-seret aria-label="Ponsel berisi air, geser untuk mengocok" role="img"></div>
+  <div class="kedap" tabindex="0" data-seret aria-label="Ponsel berisi air, geser untuk mengocok" role="img"></div>
 </section>
 <section class="ruang" id="tonton">
   <h2 class="padat">Lihat PANTUR dipakai.</h2>
   <div class="versi"><button type="button" aria-pressed="true" data-v="media/demo.mp4">Video 1 menit</button><button type="button" aria-pressed="false" data-v="media/demo5.mp4">Video 5 menit</button></div>
-  <div class="tv"><video playsinline preload="none" poster="media/demo.webp" src="media/demo.mp4"></video><button type="button" class="putar" aria-label="Putar video demo"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.700L8.500 3.600A1 1 0 0 0 7 4.500Z"/></svg></button></div>
+  <div class="tv"><video aria-label="Demo aplikasi PANTUR" playsinline preload="none" poster="media/demo.webp" src="media/demo.mp4"></video><button type="button" class="putar" aria-label="Putar video demo"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.700L8.500 3.600A1 1 0 0 0 7 4.500Z"/></svg></button></div>
 </section>
 <section class="ruang" id="akhir">
   <h2 class="padat">Sekarang ketahuan gajimu ke mana.</h2>
   <div class="tanah"></div>
-  <div class="ajak"><a class="tombol besar" href="https://play.google.com/apps/testing/id.pantur.app" rel="noopener">Coba di Google Play</a><a class="tombol besar dukung" href="https://meria.myr.id/donate/dukung-meria-works-membuat-produk-digital-lokal-yang-terjangkau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.700C5.200 16.100 2.500 12.600 2.500 8.700 2.500 5.700 4.800 3.500 7.500 3.500c1.800 0 3.500 1 4.500 2.600 1-1.600 2.700-2.600 4.500-2.600 2.700 0 5 2.200 5 5.200 0 3.900-2.700 7.400-9.500 12Z"/></svg>Dukung PANTUR</a><p>Gratis dan masih diuji terbatas. Belum terdaftar? <a href="mailto:meriaworks.id@gmail.com?subject=Ingin%20jadi%20penguji%20PANTUR">Minta undangan lewat email</a>.</p></div>
-  <footer><span>© 2026 Meria</span><nav aria-label="Tautan kaki"><a href="https://pantur-relay.pantur.workers.dev/privacy">Kebijakan privasi</a><a href="../">Meriaworks</a></nav></footer>
+  <div class="ajak"><a class="tombol besar" href="https://forms.gle/iAV4UK6YSJnmCeZ19" rel="noopener">Daftar Beta Android</a><a class="tombol besar dukung" href="https://meria.myr.id/donate/dukung-meria-works-membuat-produk-digital-lokal-yang-terjangkau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.700C5.200 16.100 2.500 12.600 2.500 8.700 2.500 5.700 4.800 3.500 7.500 3.500c1.800 0 3.500 1 4.500 2.600 1-1.600 2.700-2.600 4.500-2.600 2.700 0 5 2.200 5 5.200 0 3.900-2.700 7.400-9.500 12Z"/></svg>Dukung PANTUR</a><div class="beta"><a class="qr" href="https://forms.gle/iAV4UK6YSJnmCeZ19" aria-label="Buka formulir pendaftaran beta PANTUR"><img width="152" height="152" src="qr-beta.png" alt="Kode QR pendaftaran beta PANTUR untuk Android" loading="lazy"></a><div><p>Ingin ikut mencoba PANTUR?</p><p>Pindai kode QR atau <a href="https://forms.gle/iAV4UK6YSJnmCeZ19">isi formulir pendaftaran</a>.</p><p>Kirim kritik, saran, atau pertanyaan ke <a href="mailto:meriaworks.id@gmail.com">meriaworks.id@gmail.com</a>.</p></div></div></div>
+  <footer><span>© 2027 Meria</span><nav aria-label="Tautan kaki"><a href="https://pantur-relay.pantur.workers.dev/privacy">Kebijakan privasi</a><a href="../">Meriaworks</a></nav></footer>
 </section>
 </main>
-<script type="module" src="app.js?v=4"></script>
+<noscript><style>.memuat main .ruang:not(#buka):not(#akhir),.memuat #buka :is(.bocor,.sisa),.suara{display:none} .memuat #akhir{background:#bfeaf8}.memuat #buka, .memuat #akhir{min-height:0;height:auto;padding-bottom:60px}.tanah{display:none}</style></noscript>
+<script src="ringan.js?v=2"></script>
+<script type="module" src="app.js?v=6" onerror="document.documentElement.classList.add('diam')"></script>
 </body>
 </html>
